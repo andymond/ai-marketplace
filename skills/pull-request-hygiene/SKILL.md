@@ -35,4 +35,4 @@ When a pull request already has review activity and needs splitting, use the [re
 - Verify the PR diff contains only its intended purpose and stays within the line and file limits.
 - For code changes, do a self-review against the full base diff. Trace public inputs through the changed behavior and specs. Use the clean-code guidance and any applicable framework skill if available. Correct concrete readability or convention issues before asking for review.
 - Run requested or project-relevant checks, and report what was and was not run. Do not claim unrun checks passed.
-- Write a concise title and description covering intent, scope, tests, and dependencies on other PRs. Request review or open the PR when asked; do not merge unless the user asks.
+- Write a concise title and description covering intent, scope, tests, and dependencies on other PRs. Link the story the PR delivers, using a closing keyword only when the PR completes the story (see the backlog coordination skill). Request review or open the PR when asked; do not merge unless the user asks.
