@@ -30,7 +30,18 @@ def flag(words, names):
     return None
 
 
-def pr_request(payload):
+def body_text(cwd, words):
+    body = flag(words, {"--body", "-b"})
+    path = flag(words, {"--body-file", "-F"})
+    if body is not None or path in (None, "-"):
+        return body
+    try:
+        return (Path(cwd) / path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+def pr_request(payload, cwd):
     arguments = payload.get("tool_input", {})
     if not isinstance(arguments, dict):
         return None
@@ -40,13 +51,32 @@ def pr_request(payload):
         except ValueError:
             return None
         if words[:3] == ["gh", "pr", "edit"]:
-            return None, None
+            return None, None, body_text(cwd, words)
         if words[:3] != ["gh", "pr", "create"]:
             return None
-        return flag(words, {"--base", "-B"}), flag(words, {"--head", "-H"})
+        return flag(words, {"--base", "-B"}), flag(words, {"--head", "-H"}), body_text(cwd, words)
+    body = arguments.get("body")
     if payload.get("tool_name", "").endswith("update_pull_request"):
-        return None, None
-    return arguments.get("base"), arguments.get("head")
+        return None, None, body
+    return arguments.get("base"), arguments.get("head"), body
+
+
+ISSUE_REFERENCE = r"(?:[\w.-]+/[\w.-]+)?#\d+|https://github\.com/[^/\s]+/[^/\s]+/issues/\d+"
+CLOSING_REFERENCE = re.compile(rf"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+({ISSUE_REFERENCE})", re.IGNORECASE)
+
+
+def backlog_context(body):
+    if not isinstance(body, str):
+        return "Backlog: Confirm the description links the story this PR delivers."
+    closed = CLOSING_REFERENCE.findall(body)
+    if closed:
+        return (f"Backlog: this description closes {', '.join(closed)} on merge. Use a closing keyword "
+                "only if this PR completes every acceptance criterion; otherwise write \"Part of\".")
+    referenced = re.findall(ISSUE_REFERENCE, body)
+    if referenced:
+        return (f"Backlog: references {', '.join(referenced)}. Closing keywords are absent, so these stay "
+                "open on merge. Comment on each story with what this PR covers.")
+    return "Backlog: the description references no issue. Link the story this PR delivers, or create one first."
 
 
 def pr_context(cwd, base, head):
@@ -91,10 +121,11 @@ def main():
         if event == "SessionStart":
             context = session_context(cwd)
         elif event == "PreToolUse":
-            request = pr_request(payload)
+            request = pr_request(payload, cwd)
             if request is None:
                 return
-            context = pr_context(cwd, *request)
+            base, head, body = request
+            context = pr_context(cwd, base, head) + "\n" + backlog_context(body)
         else:
             return
     except (OSError, subprocess.CalledProcessError):
