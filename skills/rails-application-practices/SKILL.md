@@ -1,6 +1,6 @@
 ---
 name: rails-application-practices
-description: Implement or review Rails application changes involving domain placement, Active Record queries, migrations, authorization policy, RSpec setup, or Packwerk boundaries using the application's established conventions.
+description: Implement or review Rails application changes involving domain placement, controller inputs, Active Record queries, migrations, authorization policy, RSpec setup, or Packwerk boundaries using the application's established conventions.
 ---
 
 # Rails application practices
@@ -25,6 +25,13 @@ When adding or reviewing browser sign-in, logout, or session storage, use [Brows
 - Keep an outcome separate from its reason. Preserve relevant domain state across an interface and define predicates such as `blocked?` near that state.
 - Put named classes and value objects in their own Zeitwerk-compatible files. Use names and encapsulation to show what code does. Reserve comments for constraints the code cannot communicate.
 - When fixed policy is easier to review as a checked-in registry, load it through a Rails initializer using a `Rails.root` path. Validate it at boot and store the normalized, frozen data in application configuration. Keep the initializer independent of reloadable policy classes. Deny unknown roles and capabilities, and read changing membership and block state from the database. Consider database-backed grants when runtime editing warrants an audit and cache invalidation design.
+
+## Read controller inputs from their request source
+
+- Rails `params` merges the query string, request body, and route segments, so a value can arrive from a source the API contract does not document. When the application names each source, such as `body_params` and `path_params` on its base controller, read inputs through those helpers. Introduce them once a second controller needs the same rule, with a comment stating why.
+- Accept credentials, tokens, and state changes only from the request body. Query strings reach access logs, browser history, analytics, and `Referer` headers.
+- Keep strong parameters at the point of use, as in `body_params.permit(:role)[:role]`. `permit` keeps only scalar values, so an array or hash becomes `nil` and follows the invalid-input path.
+- Cover the source rule with request specs. Send the value in the query string and as a non-scalar, then check that each receives the documented denial.
 
 ## Verify through Rails
 
