@@ -23,6 +23,7 @@ gh project item-edit --project-id <project-node-id> --id <item-id> \
 ```
 
 - `item-add` returns the item ID, so you can set fields straight away.
+- To rename or describe single-select options, use the GraphQL `updateProjectV2Field` mutation with `singleSelectOptions`, and pass each existing option's `id`. The list replaces every option, and an option sent without its `id` is created as a new option. Items that had the old option lose their value. Save each item's value first and compare afterwards.
 - Automations run on these edits. Setting Status to Done can close the issue. Closing or reopening an issue can change Status. Read the board's workflow settings, or watch what happens on the first edit, before making many changes.
 
 ## Reorder items
