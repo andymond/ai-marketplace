@@ -23,6 +23,12 @@ the definitions. See the [Codex hooks guide](https://learn.chatgpt.com/docs/hook
   merge base of the local `origin/<base>` ref. Use a fresh ref and review
   uncommitted or unpushed work separately. Fetching and opening a PR remain
   ordinary workflow steps.
+- **Backlog links** in the PR description, read from `--body`, `--body-file`, or
+  the MCP `body`. The preflight notes when the description references no issue,
+  and when a closing keyword will close an issue on merge, so the agent can check
+  the PR completes that story. With `--fill` or a description it can't read, it
+  asks you to confirm the link. See the
+  [backlog coordination skill](../../skills/backlog-coordination/SKILL.md).
 - **Rails changes** under `app/`, `packs/`, `db/`, or `config/` in a measured PR
   diff add a reminder to consult the repo's documented checks.
 
