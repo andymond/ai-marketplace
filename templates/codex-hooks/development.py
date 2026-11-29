@@ -1,4 +1,4 @@
-"""Report local Git context and advisory PR checks for Codex hooks."""
+"""Report local Git context and advisory PR checks for Codex and Claude Code hooks."""
 
 import json
 import re

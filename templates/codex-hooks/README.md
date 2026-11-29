@@ -35,3 +35,23 @@ the definitions. See the [Codex hooks guide](https://learn.chatgpt.com/docs/hook
 The preflight measures the current worktree. For a PR from a different head,
 an edit targeting a different PR, or a command wrapped in another shell
 command, verify the PR's head, base, and full diff directly.
+
+## Use with Claude Code
+
+The same script runs as a Claude Code `PreToolUse` hook. Claude Code sends the
+same `cwd`, `tool_name`, and `tool_input` payload and accepts the same
+`additionalContext` output. The template adds the PR preflight only. Claude Code
+already starts each session with the Git status, so it leaves out the
+session-start hook.
+
+```sh
+mkdir -p .claude/hooks
+cp /path/to/ai-marketplace/templates/codex-hooks/development.py .claude/hooks/
+```
+
+Merge the `hooks` entry from [`claude-settings.json`](claude-settings.json)
+into `.claude/settings.json` to share it with the project, or into
+`.claude/settings.local.json` to keep it to yourself. Don't replace either file,
+because that drops its existing settings. Open `/hooks` or restart to load the
+change, then review the hook there. See the
+[Claude Code hooks reference](https://code.claude.com/docs/en/hooks).
