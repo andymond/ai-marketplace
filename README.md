@@ -79,6 +79,7 @@ Skills in this repository are source files for review and reuse. Claude Code pic
 ## Templates
 
 - [`templates/codex-hooks`](templates/codex-hooks/README.md) — optional Codex and Claude Code hooks for worktree context and an advisory PR preflight.
+- [`templates/session-retrospective-hook`](templates/session-retrospective-hook/README.md) — optional Claude Code `SessionEnd` hook that files sanitized lessons from each substantial session as issues.
 
 - [`templates/AGENTS.md`](templates/AGENTS.md) — optional starting point for project-specific agent instructions. Replace the prompts with verified details, remove irrelevant sections, and keep commands and constraints current.
 - [`.githooks/pre-commit`](.githooks/pre-commit) — optional interactive learning quiz for staged changes; see [hook setup and privacy notes](.githooks/README.md).
