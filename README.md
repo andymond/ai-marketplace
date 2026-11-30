@@ -55,13 +55,13 @@ source command, then install the same plugin.
 - [`skills/code-review`](skills/code-review/SKILL.md) — report actionable defects supported by the code change.
 - [`skills/debugging`](skills/debugging/SKILL.md) — reproduce failures, identify their cause, and make focused fixes.
 - [`skills/architecture-research`](skills/architecture-research/SKILL.md) — compare architecture or dependency choices against project context and current sources.
-- [`skills/portfolio-maintenance`](skills/portfolio-maintenance/SKILL.md) — maintain a personal portfolio site, keep its README accurate, and ground design and copy in verified experience.
 
 ## Optional plugins
 
 Install these only in projects that use them, so their skills stay out of unrelated sessions. Use the same commands with the plugin's name, for example `/plugin install kotlin-practices@andymond` or `codex plugin add kotlin-practices@andymond`.
 
 - [`kotlin-practices`](plugins/kotlin-practices/skills/kotlin-code-practices/SKILL.md) — write and review readable Kotlin with clear control flow, APIs, and coroutine boundaries.
+- [`portfolio`](plugins/portfolio/skills/portfolio-maintenance/SKILL.md) — maintain a personal portfolio site, keep its README accurate, and ground design and copy in verified experience.
 
 ## Add a skill
 

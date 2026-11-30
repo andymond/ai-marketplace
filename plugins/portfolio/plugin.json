@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "portfolio",
+  "version": "0.1.0",
+  "description": "Keep a personal portfolio or career site accurate, intentional, and documented.",
+  "author": {
+    "name": "andymond",
+    "url": "https://github.com/andymond"
+  },
+  "homepage": "https://github.com/andymond/ai-marketplace",
+  "repository": "https://github.com/andymond/ai-marketplace",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Portfolio",
+        "shortDescription": "Portfolio site maintenance for agents",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}
