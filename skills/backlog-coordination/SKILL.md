@@ -5,7 +5,7 @@ description: Keep issues and project boards in step with the work. Use when star
 
 # Backlog coordination
 
-Use this skill when work has a tracking issue or should have one, and when someone asks whether the backlog reflects reality. The goal is a board that tells the next person, or agent, what is actually done, what someone is working on, and what comes next, without them having to rebuild it from Git history.
+The goal is a board that tells the next person, or agent, what is actually done, what someone is working on, and what comes next, without them having to rebuild it from Git history.
 
 Follow the project's instructions for where stories live, which board and fields they use, and what each release or priority value means. This skill covers the parts that tend to drift.
 
@@ -29,22 +29,6 @@ Follow the project's instructions for where stories live, which board and fields
 - When review or implementation changes the scope, move the deferred part into a new linked issue and say so on the original. Don't leave unchecked boxes with no explanation.
 - Learn what the board's automations do. Some boards close an issue when its status is set to Done, or set Done when an issue closes or a PR merges. Before changing a field, know what else it will change, and correct any status an automation set wrongly.
 
-## Reconcile a backlog
-
-When asked to sync or reprioritize the backlog, compare these sources and treat the code and deployments as the source of truth:
-
-1. **Board items:** status, release or priority fields, and linked PRs.
-2. **Issues in every repo,** open and closed, including those that never reached the board.
-3. **Pull requests in every repo,** merged, open, and closed without merging, and the issues they reference.
-4. **The default branch and the running system:** routes, contracts, adapters, configuration, and health or status endpoints. A merged PR may be incomplete, superseded, or not yet deployed.
-
-Then:
-
-- Flag open work that has no story, stories marked In Progress that nobody is working on, closed stories with unverified criteria, and issue bodies a later decision has made out of date.
-- Leave a comment on every issue you change, with the evidence. A status change with no comment is hard to review and easy to reverse by mistake.
-- Order the backlog by what blocks the next release. Within a release, order by dependency, and put verification and release-checklist stories after the work they check.
-- Report what changed, what you couldn't verify, and the decisions that belong to the user, such as scope cuts or release assignments.
-
-Don't modify local checkouts that are on other branches or have uncommitted work. Read the remote default branch instead.
+When asked to sync or reprioritize the backlog, use [Reconcile a backlog](references/reconcile.md).
 
 For GitHub Projects commands and pitfalls, see [GitHub Projects reference](references/github-projects.md).
