@@ -24,52 +24,7 @@ For example, a provisioning action can call a Tenancy operation that owns the pe
 4. Run the smallest meaningful spec first, then the project's relevant CI checks. Use the configured linter for style, Zeitwerk for file and constant loading, Packwerk for declared boundaries where installed, and specs for runtime invariants. Read Packwerk's exit status: `packwerk check` can end with "No stale violations detected" after listing new violations. Packwerk results supplement review of runtime behavior and data ownership.
 5. When an agreed convention is missed repeatedly, put a working example or command in project instructions. For a rule a tool can verify reliably, prefer an existing generator, linter, test, or boundary check. Add a new enforcement mechanism only when the failure recurs and the rule is specific enough to check without regular exceptions.
 
-## Review fixed configuration at boot
-
-Before introducing a Rails mechanism, find the closest example in the
-application. If the behavior is unclear, check the project's installed Rails
-version and the framework source or guides for that version.
-
-When configuration stays fixed for a process, choose its source and defaults
-in the Rails configuration layer. For example, load a provisioning allowlist
-from credentials, validate the whole list in an initializer, and expose the
-frozen result through application config. Decide explicitly what a missing
-setting and an empty list mean in each environment. If a setting is required,
-fail boot with the key and expected format. The provisioning operation can
-then express eligibility as a membership check.
-
-Keep the initializer focused on boot wiring. If validation has several
-responsibilities, extract a namespaced module and explicitly require it from
-`lib/`, or use the application's existing autoload-once setup. Give distinct
-rules names such as `validate_origin!`. A bare method definition at the top
-level of an initializer adds a private method to `Object`. Keep simple
-assignments inline.
-
-Put environment-specific defaults and intentional opt-outs in environment
-configuration. Give absent, null, and malformed values one validation path
-when they require the same correction. Keep checks separate when they point
-to different fixes, such as a malformed credentials mapping and an invalid
-callback origin.
-
-Verify configuration failures by booting Rails in the target environment.
-Use domain specs for accepted and denied operations once configuration has
-loaded. Keep data meant to change while the process runs in its runtime source.
-
-## Review workflows that issue a secret
-
-Trace an invitation or reset token from generation through storage, returned
-objects, and delivery. Check every representation that callers actually log
-or serialize. In Ruby, overriding a `Data` result's `inspect` can leave its
-default `to_s` exposing the value through interpolation. Verify both forms
-with a non-secret test value when the result carries a token.
-
-Store a digest when future requests only need to verify a presented token.
-When issuing an invitation also writes other records, arrange delivery after
-the transaction that owns the entire operation commits. A save callback can
-run before a later write fails. A service returning from a nested savepoint
-also leaves the outer transaction open. Trace the actual caller through that
-boundary. Check what an operator or user can do if delivery fails after commit
-and keep raw tokens out of ordinary logs and job arguments.
+Configuration, issued secrets, database tasks, and RSpec setup have their own references, linked from the skill.
 
 ## Sources and adaptation
 
