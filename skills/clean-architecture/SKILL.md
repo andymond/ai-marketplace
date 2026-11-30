@@ -9,26 +9,21 @@ Use this skill when designing or reviewing module, service, or application bound
 
 ## Start from the problem
 
-- Inspect the existing system, deployment shape, team needs, and likely axes of change before proposing a structure.
-- Identify core policies and use cases separately from delivery mechanisms and infrastructure details where that distinction helps.
-- Consider testability, independent change, operational ownership, and deployment constraints alongside code organization.
-- Prefer the simplest boundary that isolates a real reason for change. A small application may be clearer as a few cohesive modules than as a full set of architectural layers.
+- Consider deployment shape, team ownership, testability, and likely axes of change alongside code organization.
+- Separate core policies and use cases from delivery mechanisms and infrastructure where that distinction helps.
+- Prefer the simplest boundary that isolates a real reason for change. A small application may be clearer as a few cohesive modules than as a full set of layers.
 
 ## Shape dependencies deliberately
 
 - Keep volatile details such as frameworks, databases, user interfaces, and external services behind boundaries when that protects stable business rules or allows useful substitution.
-- Make source dependencies point toward stable policy where practical. Inner policy should not depend directly on outer framework types or infrastructure-specific data formats.
-- Use interfaces, ports, or adapters where they clarify ownership and control flow. Avoid creating interfaces for every class or adding indirection without a concrete boundary benefit.
-- Keep data crossing a boundary explicit and owned by the receiving policy. Translate external schemas at the edge rather than allowing them to spread through the core.
-- Let use cases express application-specific orchestration; keep entities or domain models focused on business rules that are genuinely shared and stable.
+- Point source dependencies toward stable policy where practical. Inner policy should not depend on outer framework types or infrastructure-specific data formats.
+- Use interfaces, ports, or adapters where they clarify ownership and control flow, not for every class.
+- Make data crossing a boundary explicit and owned by the receiving policy. Translate external schemas at the edge instead of letting them spread through the core.
+- Let use cases carry application-specific orchestration. Keep entities focused on business rules that are genuinely shared and stable.
 
 ## Validate the architecture
 
-- Trace a representative change through the proposed boundaries. Check whether business rules can be tested without starting infrastructure and whether an outer detail can change without rewriting policy.
-- Check that dependency inversion does not create awkward abstractions, duplicated mappings, or excessive ceremony for the scale of the codebase.
-- Prefer incremental boundary improvements that preserve observable behavior. Avoid large rewrites solely to make folder names or diagrams match a pattern.
-- When evaluating a design, explain the forces and tradeoffs: coupling reduced, complexity added, and the cost of a simpler alternative.
-
-## Report
-
-Describe the relevant policies, boundaries, and dependency direction in concrete terms. Recommend only the structure needed for the problem, note where the current design is already sufficient, and state which assumptions could change the recommendation.
+- Trace a representative change through the proposed boundaries. Check that business rules can be tested without starting infrastructure and that an outer detail can change without rewriting policy.
+- Watch for awkward abstractions, duplicated mappings, or ceremony out of scale with the codebase.
+- Prefer incremental boundary improvements that preserve behavior over rewrites that only make folders or diagrams match a pattern.
+- Explain the forces and tradeoffs: coupling reduced, complexity added, and the cost of a simpler alternative. Say where the current design is already sufficient and which assumptions would change the recommendation.
