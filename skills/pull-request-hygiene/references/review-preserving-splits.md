@@ -22,7 +22,9 @@ dependent PR after its base merges and verify its diff again.
 
 ## Apply review fixes to a stack
 
-Check the remote head and base of each affected PR before editing. Apply a
+Collect review comments from every open PR in the stack, not only the ones
+targeting the default branch. Check the remote head and base of each affected
+PR before editing. Apply a
 shared fix at the earliest layer that owns it, then update its descendants in
 dependency order. Check each resulting remote diff and mergeability against
 the current base. CI from an older head or base is evidence for that revision.
