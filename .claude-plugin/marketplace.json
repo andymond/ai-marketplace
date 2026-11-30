@@ -5,7 +5,7 @@
     "url": "https://github.com/andymond"
   },
   "metadata": {
-    "description": "Andy's agent skills: a core software-work plugin plus optional language plugins."
+    "description": "Andy's agent skills: a core software-work plugin plus optional language and personal plugins."
   },
   "plugins": [
     {
@@ -17,6 +17,12 @@
       "name": "kotlin-practices",
       "source": "./plugins/kotlin-practices",
       "description": "Kotlin readability, nullability, public API, Java interop, and coroutine practices.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "portfolio",
+      "source": "./plugins/portfolio",
+      "description": "Keep a personal portfolio or career site accurate, intentional, and documented.",
       "version": "0.1.0"
     }
   ]
