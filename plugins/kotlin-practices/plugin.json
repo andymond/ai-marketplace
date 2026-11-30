@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kotlin-practices",
+  "version": "0.1.0",
+  "description": "Kotlin readability, nullability, public API, Java interop, and coroutine practices.",
+  "author": {
+    "name": "andymond",
+    "url": "https://github.com/andymond"
+  },
+  "homepage": "https://github.com/andymond/ai-marketplace",
+  "repository": "https://github.com/andymond/ai-marketplace",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Kotlin Practices",
+        "shortDescription": "Kotlin code practices for agents",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

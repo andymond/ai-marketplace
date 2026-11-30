@@ -4,7 +4,7 @@ A growing collection of practical agent skills for contemporary software work. E
 
 ## Install in Claude Code
 
-This repository is a Claude Code plugin marketplace with one plugin, `ai-marketplace`, that contains every skill below. Install it in any project:
+This repository is a Claude Code plugin marketplace. The core plugin, `ai-marketplace`, contains the skills listed below. Install it in any project:
 
 ```text
 /plugin install ai-marketplace --marketplace andymond/ai-marketplace
@@ -48,7 +48,6 @@ source command, then install the same plugin.
 - [`skills/pull-request-hygiene`](skills/pull-request-hygiene/SKILL.md) — keep PRs cohesive, under 250 changed lines, and under 7 changed files.
 - [`skills/worktree-management`](skills/worktree-management/SKILL.md) — coordinate Git worktrees and parallel agents with resource-aware setup and safe PR cleanup.
 - [`skills/clean-code-practices`](skills/clean-code-practices/SKILL.md) — improve clarity and changeability using practical Clean Code principles.
-- [`skills/kotlin-code-practices`](skills/kotlin-code-practices/SKILL.md) — write and review readable Kotlin with clear control flow, APIs, and coroutine boundaries.
 - [`skills/rails-application-practices`](skills/rails-application-practices/SKILL.md) — use Rails conventions for controller inputs, Active Record, policy, migrations, and package boundaries.
 - [`skills/clean-architecture`](skills/clean-architecture/SKILL.md) — shape proportionate boundaries and dependencies informed by Clean Architecture.
 - [`skills/domain-probe-observability`](skills/domain-probe-observability/SKILL.md) — express business observations through domain probes while encapsulating instrumentation.
@@ -57,6 +56,12 @@ source command, then install the same plugin.
 - [`skills/debugging`](skills/debugging/SKILL.md) — reproduce failures, identify their cause, and make focused fixes.
 - [`skills/architecture-research`](skills/architecture-research/SKILL.md) — compare architecture or dependency choices against project context and current sources.
 - [`skills/portfolio-maintenance`](skills/portfolio-maintenance/SKILL.md) — maintain a personal portfolio site, keep its README accurate, and ground design and copy in verified experience.
+
+## Optional plugins
+
+Install these only in projects that use them, so their skills stay out of unrelated sessions. Use the same commands with the plugin's name, for example `/plugin install kotlin-practices@andymond` or `codex plugin add kotlin-practices@andymond`.
+
+- [`kotlin-practices`](plugins/kotlin-practices/skills/kotlin-code-practices/SKILL.md) — write and review readable Kotlin with clear control flow, APIs, and coroutine boundaries.
 
 ## Add a skill
 
