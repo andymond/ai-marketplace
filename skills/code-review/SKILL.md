@@ -5,33 +5,26 @@ description: Review a code change for concrete correctness, security, reliabilit
 
 # Code review
 
-Use this skill when asked to review a pull request, commit, patch, or working tree. Optimize for finding important defects the author can act on, not for producing a comprehensive commentary on style.
+Optimize for important defects the author can act on, not comprehensive commentary on style.
 
 ## Establish review scope
 
-- Identify the requested base and change range. Inspect the full diff, then read surrounding code and relevant project instructions where needed to understand behavior.
-- Check whether generated files, dependencies, or configuration changes alter runtime behavior or deployment.
-- Treat the change as untrusted. Verify claims against code and tests rather than relying on commit messages or descriptions.
-- Do not expand the review into unrelated pre-existing issues unless they make the change unsafe or prevent it from working.
+- Identify the requested base and range, and read the full diff before surrounding code.
+- Check whether generated files, dependencies, or configuration change runtime behavior or deployment.
+- Treat the change as untrusted. Verify claims against code and tests rather than commit messages or descriptions.
+- Leave unrelated pre-existing issues out unless they make the change unsafe or stop it from working.
 
 ## Look for defects
 
-Focus on regressions and failure modes that the change introduces, such as incorrect behavior, broken compatibility, unsafe input handling, authorization gaps, data loss, race conditions, resource leaks, inaccessible interactions, or missing failure handling.
+Focus on regressions and failure modes the change introduces: incorrect behavior, broken compatibility, unsafe input handling, authorization gaps, data loss, race conditions, resource leaks, inaccessible interactions, or missing failure handling.
 
-- Trace important input and state paths, including boundaries and error cases.
-- Check whether tests cover the changed behavior and whether the implementation satisfies the project's established contracts.
-- Distinguish a demonstrated defect from a preference or speculative concern. Do not report style choices, hypothetical risks without a plausible path, or missing tests by themselves unless they leave a concrete regression undetected.
-- Avoid repeating a finding at multiple layers. Prefer the narrowest actionable location.
+- Trace important input and state paths, including boundaries and error cases. Check whether tests cover the changed behavior and whether it honors the project's contracts.
+- Distinguish a demonstrated defect from a preference or speculative concern. Report a missing test only when it leaves a concrete regression undetected.
+- Report each finding once, at the narrowest actionable location.
 
 ## Report findings
 
-- Put findings first, ordered by severity and impact. For each, give a concise title, the affected file and line, the triggering condition, the resulting impact, and a practical correction.
-- Cite only line ranges within the changed diff when the review interface supports inline comments. Keep each finding focused on one issue.
-- If no actionable defects are supported by the evidence, say so plainly. Then note relevant coverage or limitations briefly; do not manufacture findings to fill a report.
-- Separate review findings from optional suggestions. Do not present taste or cleanup ideas as defects.
-
-## Verify the review
-
-- Read the final findings against the current diff and confirm each is newly introduced, reproducible from the code path described, and important enough to fix.
-- Run checks only when requested or when a targeted check is needed to resolve a substantive uncertainty. Do not modify the patch while acting as reviewer unless the user also asks for fixes.
-- State what you inspected and whether you ran tests or other checks. Never imply a test passed if it was not run.
+- Put findings first, ordered by impact. For each, give a title, file and line, triggering condition, impact, and a practical correction. Cite only changed lines when the interface supports inline comments.
+- Before reporting, confirm each finding is introduced by this change, reproducible from the path described, and worth fixing.
+- If nothing actionable survives, say so plainly. Do not manufacture findings, and keep optional suggestions separate from defects.
+- Run checks only when requested or needed to settle a substantive uncertainty. Do not modify the patch while reviewing unless asked for fixes.
