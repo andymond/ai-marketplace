@@ -1,78 +1,64 @@
-# Session retrospective hook for Claude Code
+# Session retrospective hook
 
-A Claude Code `SessionEnd` hook that reviews each substantial session with the
-[session retrospective skill](../../skills/session-retrospective/SKILL.md). It
-files up to three lessons per session as `session-lesson` issues on this
-repository.
+An agent `SessionEnd` hook that files up to three lessons per session from the
+[session retrospective skill](../../skills/session-retrospective/SKILL.md) as
+`session-lesson` issues here. Each agent adds a transcript reader to
+`ENTRY_READERS` and a headless reviewer to `REVIEWERS`.
 
 ## What it does
 
 1. When a session ends, the hook returns at once and runs the review in a
-   detached process. It condenses the transcript to prompts, replies, tool
-   calls, and errors, dropping successful tool output, and skips sessions with fewer than three
-   prompts or no edits or commits. Tune `worth_reviewing` to change that rule.
-2. A headless `claude -p` run returns lessons as JSON. It can read only the job
-   folder and installed plugins, can't run commands or file issues, and stops
-   at a $1 budget by default.
-3. The script checks each lesson for private details. These include
-   credentials and long tokens, email addresses, issue numbers, home paths, your login, the session's repository
-   owner and name, its folder names, and any words in your denylist. A lesson
-   with a match is saved to `~/.claude/session-retrospective/held/` and not
-   filed. Every other lesson is filed as an issue, unless an open
-   `session-lesson` issue already has the same title.
-
-The condensed transcript is deleted after the review. Each session is reviewed
-once, even if it's resumed later.
+   detached process. It keeps prompts, replies, tool calls, and tool errors,
+   and skips sessions that `worth_reviewing` rejects: under three prompts, or
+   no edits or commits.
+2. A headless reviewer, chosen by `SESSION_RETRO_REVIEWER`, returns lessons as
+   JSON and can't file issues. Claude Code's reads only the job folder and
+   plugins, runs no commands, and stops at a $1 budget.
+3. The script holds any lesson with credentials, long tokens, emails, issue
+   numbers, home paths, your login, the session's repository or folder names, or
+   denylist words in `~/.session-retrospective/held/`. It files the rest, unless
+   an open `session-lesson` issue has the same title.
 
 ## Privacy
 
-Filed issues are **public** on this repository. The private-detail check is a
-denylist, not proof that a lesson is safe. Add the names of clients, products,
-colleagues, and internal systems to `~/.claude/session-retrospective/denylist.txt`,
-one or more per line. Review new `session-lesson` issues and edit or close any
-that say too much. The condensed transcript goes to Claude through your
-signed-in Claude Code account, the same as the session itself.
+Filed issues are **public**. The check is a denylist, not proof that a lesson is
+safe. Add client, colleague, and system names to `~/.session-retrospective/denylist.txt`.
+Review new issues and edit or close any that say too much. The condensed
+transcript goes to the reviewer's provider through your signed-in CLI account,
+and is deleted after the review. Each session is reviewed once.
 
 ## Install
 
-Use Python 3, the GitHub CLI signed in with permission to create issues here,
-and the `ai-marketplace` plugin with the `session-retrospective` skill.
+Requires Python 3, a GitHub CLI that can create issues here, and the `session-retrospective` skill.
 
 ```sh
-mkdir -p ~/.claude/hooks
-cp templates/session-retrospective-hook/session_retrospective.py ~/.claude/hooks/
+mkdir -p ~/.session-retrospective
+cp templates/session-retrospective-hook/session_retrospective.py ~/.session-retrospective/
 gh label create session-lesson --repo andymond/ai-marketplace \
   --description "Drafted by the session retrospective hook" --color c5def5
 ```
 
-Merge this entry into `~/.claude/settings.json` to review sessions in every
-project. Don't replace the file, because that drops its existing settings.
+### Claude Code
+
+Merge this into `~/.claude/settings.json` without replacing its other settings,
+then restart or open `/hooks` ([hooks reference](https://code.claude.com/docs/en/hooks)).
 
 ```json
-{
-  "hooks": {
-    "SessionEnd": [
-      { "hooks": [{ "type": "command", "command": "python3 \"$HOME/.claude/hooks/session_retrospective.py\"" }] }
-    ]
-  }
-}
+{ "hooks": { "SessionEnd": [{ "hooks": [{ "type": "command",
+  "command": "python3 \"$HOME/.session-retrospective/session_retrospective.py\"" }] }] } }
 ```
 
-Restart Claude Code or open `/hooks` to load it. See the
-[Claude Code hooks reference](https://code.claude.com/docs/en/hooks).
-
 ## Settings and troubleshooting
-
-Set these in the environment Claude Code starts from:
 
 | Variable | Effect |
 | --- | --- |
 | `SESSION_RETRO_DRY_RUN=1` | Print lessons to the log instead of filing them |
-| `SESSION_RETRO_BUDGET_USD` | Spending cap for each review, `1` by default |
-| `SESSION_RETRO_MODEL` | Model for the review, such as `sonnet` |
+| `SESSION_RETRO_REVIEWER` | Reviewer CLI, `claude` by default |
+| `SESSION_RETRO_BUDGET_USD` | Spending cap for each Claude Code review, `1` by default |
+| `SESSION_RETRO_MODEL` | Model for the review |
 | `SESSION_RETRO_REPO` | Repository to file lessons on |
 | `SESSION_RETRO_PLUGIN_DIR` | Load the skill from a marketplace checkout, to test unreleased changes |
 
 Skipped sessions, held lessons, and errors are logged to
-`~/.claude/session-retrospective/hook.log`. To rerun a review, pass its job file
-to `python3 ~/.claude/hooks/session_retrospective.py --run <jobs/session.json>`.
+`~/.session-retrospective/hook.log`. To rerun a review, pass its job file to
+`python3 ~/.session-retrospective/session_retrospective.py --run <jobs/session.json>`.
