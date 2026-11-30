@@ -17,6 +17,7 @@ Follow the project's instructions for where stories live, which board and fields
 
 ## Link pull requests deliberately
 
+- When stories and code live in different repositories, qualify every issue and PR reference (`owner/repo#N`, or a short repo name the team agrees on) in descriptions, comments, and chat. Numbers overlap across repositories, so a bare `#N` can point to the wrong item.
 - On GitHub, a closing keyword such as `Closes owner/repo#N` links the PR to the issue and closes the issue when the PR merges into the default branch. It works across repositories. Use it only on the PR that completes the story's last acceptance criterion.
 - When a PR delivers part of a story, reference the issue without a closing keyword (for example, `Part of owner/repo#N`) and comment on the issue with what this PR covers. Keywords only take effect on PRs that target the default branch, so a stacked PR needs the reference repeated on the PR that finally lands.
 - Do not put closing keywords in commit messages when a story spans several PRs. They close the issue on merge without linking the PR.

@@ -36,7 +36,7 @@ When adding or reviewing browser sign-in, logout, or session storage, use [Brows
 
 ## Verify through Rails
 
-- Use Rails generators for migrations and `bin/rails db:prepare` for ordinary database setup. Use the configured test runner against the real database for constraints, tenant scoping, and persisted policy changes. Keep reusable infrastructure setup in its own change when it falls outside the feature.
+- Use Rails generators for migrations and `bin/rails db:prepare` for ordinary database setup. Treat `db:prepare` and `db:migrate` as setup commands before relying on them in a production pre-deploy step. In Rails 8.1, both load the schema file when the database has no `schema_migrations` table, and that schema's `force: :cascade` drops existing tables with the same names. Neither task runs the protected-environment check. Guard against that state before the deploy runs them, and check the installed Rails version's database tasks. Use the configured test runner against the real database for constraints, tenant scoping, and persisted policy changes. Keep reusable infrastructure setup in its own change when it falls outside the feature.
 - Check both the allow and denial paths. For tenant authorization, cover a different tenant, role changes, revocation, and precedence of tenant or account blocks. Run Zeitwerk and Packwerk checks when the project uses them.
 
 ## Keep RSpec setup readable
