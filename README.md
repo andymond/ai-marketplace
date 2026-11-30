@@ -54,6 +54,7 @@ source command, then install the same plugin.
 - [`skills/spec-driven-development`](skills/spec-driven-development/SKILL.md) — turn requirements into user stories and acceptance criteria, then tests and implementation.
 - [`skills/code-review`](skills/code-review/SKILL.md) — report actionable defects supported by the code change.
 - [`skills/debugging`](skills/debugging/SKILL.md) — reproduce failures, identify their cause, and make focused fixes.
+- [`skills/session-retrospective`](skills/session-retrospective/SKILL.md) — turn a session's corrections and near misses into sanitized, evidence-backed skill edits.
 - [`skills/architecture-research`](skills/architecture-research/SKILL.md) — compare architecture or dependency choices against project context and current sources.
 
 ## Optional plugins
