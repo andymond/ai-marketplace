@@ -16,6 +16,7 @@ Prefer a verified explanation and a small correction over speculative edits.
 
 - Trace the failing path from its inputs through state and dependencies. Form a few testable hypotheses and choose checks that tell them apart.
 - Change one variable at a time. Prefer existing logs, focused inspection, or a minimal reproduction over broad instrumentation or unrelated refactoring.
+- When an exception follows a call with an external effect, such as sending an email, charging a card, or calling a webhook, check whether the effect happened before treating the call as failed. An error while parsing the response can come after delivery, and compensating logic such as a revoke or retry then acts on a false premise.
 - Separate the root cause from its symptoms, and name assumptions about environment, timing, data, or permissions.
 
 ## Fix and verify
