@@ -15,15 +15,12 @@ GUARD = "SESSION_RETROSPECTIVE_RUNNING"
 DRY_RUN = os.environ.get("SESSION_RETRO_DRY_RUN") == "1"
 CHANGE_TOOLS = {"Edit", "Write", "NotebookEdit"}
 FIELDS = ["title", "skill", "change", "why", "evidence"]
-SCHEMA = {
-    "type": "object",
-    "required": ["lessons"],
-    "properties": {"lessons": {"type": "array", "maxItems": 3, "items": {
-        "type": "object", "required": FIELDS, "properties": {field: {"type": "string"} for field in FIELDS},
-    }}},
-}
-# Shapes that are never safe in a public lesson, whatever the session.
-PRIVATE_SHAPES = [r"[\w.+-]+@[\w-]+\.[\w.]+", r"#\d+\b", r"/Users/|/home/|~/"]
+LESSON = {"type": "object", "required": FIELDS, "properties": {field: {"type": "string"} for field in FIELDS}}
+SCHEMA = {"type": "object", "required": ["lessons"],
+          "properties": {"lessons": {"type": "array", "maxItems": 3, "items": LESSON}}}
+PRIVATE_SHAPES = [  # Never safe in a public lesson: emails, issue refs, home paths, credentials, long tokens.
+    r"[\w.+-]+@[\w-]+\.[\w.]+", r"#\d+\b", r"/Users/|/home/|~/", r"(?i)\b(password|secret|token|api_?key)\s*[:=]",
+    r"-----BEGIN|\b(AKIA|ghp_|gho_|github_pat_|sk-|re_|xox[abp]-)\w", r"\b(?=[\w-]*\d)(?=[\w-]*[A-Za-z])[\w-]{32,}"]
 
 
 def worth_reviewing(prompts, changes):
@@ -89,9 +86,8 @@ def condense(transcript, limit=150_000):
                 detail = tool_input.get("command") or tool_input.get("file_path") or json.dumps(tool_input)
                 changes += block["name"] in CHANGE_TOOLS or "git commit" in str(tool_input.get("command", ""))
                 lines.append(f"TOOL {block['name']}: {detail[:300]}")
-            elif kind == "tool_result":
-                result = json.dumps(block.get("content"))[:300]
-                lines.append(f"{'ERROR' if block.get('is_error') else 'RESULT'}: {result}")
+            elif kind == "tool_result" and block.get("is_error"):  # Successful output is where secrets live.
+                lines.append(f"ERROR: {json.dumps(block.get('content'))[:300]}")
     return "\n".join(lines)[-limit:], prompts, changes
 
 
@@ -100,7 +96,11 @@ def draft_lessons(condensed, titles):
         "Use the ai-marketplace:session-retrospective skill in hook mode. The condensed session "
         f"transcript is {condensed}. Lessons already filed: {json.dumps(titles)}."
     )
-    command = ["claude", "-p", prompt, "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob",
+    # Reads are limited to the job folder and plugins; dontAsk denies anything else, so an injected
+    # instruction in the transcript can't read other files into a lesson.
+    readable = [condensed.parent, Path.home() / ".claude" / "plugins", os.environ.get("SESSION_RETRO_PLUGIN_DIR")]
+    command = ["claude", "-p", prompt, "--tools", "Read,Skill", "--permission-mode", "dontAsk", "--allowedTools",
+               "Skill(ai-marketplace:session-retrospective)", *[f"Read(/{Path(p).resolve()}/**)" for p in readable if p],
                "--output-format", "json", "--json-schema", json.dumps(SCHEMA), "--no-session-persistence",
                "--max-budget-usd", os.environ.get("SESSION_RETRO_BUDGET_USD", "1")]
     if os.environ.get("SESSION_RETRO_MODEL"):

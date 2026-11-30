@@ -9,13 +9,13 @@ repository.
 
 1. When a session ends, the hook returns at once and runs the review in a
    detached process. It condenses the transcript to prompts, replies, tool
-   calls, and short tool results, and skips sessions with fewer than three
+   calls, and errors, dropping successful tool output, and skips sessions with fewer than three
    prompts or no edits or commits. Tune `worth_reviewing` to change that rule.
-2. A headless `claude -p` run reads the condensed transcript with read-only
-   tools, and returns lessons as JSON. It can't run commands or file issues,
-   and it stops at a $1 budget by default.
-3. The script checks each lesson for private details. These include email
-   addresses, issue numbers, home paths, your login, the session's repository
+2. A headless `claude -p` run returns lessons as JSON. It can read only the job
+   folder and installed plugins, can't run commands or file issues, and stops
+   at a $1 budget by default.
+3. The script checks each lesson for private details. These include
+   credentials and long tokens, email addresses, issue numbers, home paths, your login, the session's repository
    owner and name, its folder names, and any words in your denylist. A lesson
    with a match is saved to `~/.claude/session-retrospective/held/` and not
    filed. Every other lesson is filed as an issue, unless an open
