@@ -5,13 +5,19 @@
     "url": "https://github.com/andymond"
   },
   "metadata": {
-    "description": "Andy's agent skills, packaged as one Claude Code plugin."
+    "description": "Andy's agent skills: a core software-work plugin plus optional language plugins."
   },
   "plugins": [
     {
       "name": "ai-marketplace",
       "source": "./",
-      "description": "Practical agent skills for software work: spec-driven development, clean code and architecture, Rails and Kotlin practices, code review, debugging, PR hygiene, worktrees and more."
+      "description": "Practical agent skills for software work: spec-driven development, clean code and architecture, Rails practices, code review, debugging, PR hygiene, worktrees and more."
+    },
+    {
+      "name": "kotlin-practices",
+      "source": "./plugins/kotlin-practices",
+      "description": "Kotlin readability, nullability, public API, Java interop, and coroutine practices.",
+      "version": "0.1.0"
     }
   ]
 }
