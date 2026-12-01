@@ -54,6 +54,7 @@ source command, then install the same plugin.
 - [`skills/spec-driven-development`](skills/spec-driven-development/SKILL.md) — turn requirements into user stories and acceptance criteria, then tests and implementation.
 - [`skills/code-review`](skills/code-review/SKILL.md) — report actionable defects supported by the code change.
 - [`skills/debugging`](skills/debugging/SKILL.md) — reproduce failures, identify their cause, and make focused fixes.
+- [`skills/session-retrospective`](skills/session-retrospective/SKILL.md) — turn a session's corrections and near misses into sanitized, evidence-backed skill edits.
 - [`skills/architecture-research`](skills/architecture-research/SKILL.md) — compare architecture or dependency choices against project context and current sources.
 
 ## Optional plugins
@@ -78,6 +79,7 @@ Skills in this repository are source files for review and reuse. Claude Code pic
 ## Templates
 
 - [`templates/codex-hooks`](templates/codex-hooks/README.md) — optional Codex and Claude Code hooks for worktree context and an advisory PR preflight.
+- [`templates/session-retrospective-hook`](templates/session-retrospective-hook/README.md) — optional agent `SessionEnd` hook that files sanitized lessons from each substantial session as issues.
 
 - [`templates/AGENTS.md`](templates/AGENTS.md) — optional starting point for project-specific agent instructions. Replace the prompts with verified details, remove irrelevant sections, and keep commands and constraints current.
 - [`.githooks/pre-commit`](.githooks/pre-commit) — optional interactive learning quiz for staged changes; see [hook setup and privacy notes](.githooks/README.md).
