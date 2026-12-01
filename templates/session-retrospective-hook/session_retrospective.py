@@ -14,7 +14,7 @@ HOME = Path(os.environ.get("SESSION_RETRO_DIR", Path.home() / ".session-retrospe
 GUARD = "SESSION_RETROSPECTIVE_RUNNING"
 DRY_RUN = os.environ.get("SESSION_RETRO_DRY_RUN") == "1"
 CHANGE_TOOLS = {"Edit", "Write", "NotebookEdit"}
-CHANGE_MARKERS = ("git commit",)
+CHANGE_MARKERS = ("git commit", "apply_patch")
 FIELDS = ["title", "skill", "change", "why", "evidence"]
 LESSON = {"type": "object", "additionalProperties": False, "required": FIELDS,
           "properties": {field: {"type": "string"} for field in FIELDS}}
@@ -124,8 +124,42 @@ def review_with_claude(condensed, titles):
     return (reply.get("structured_output") or json.loads(reply["result"]))["lessons"]
 
 
-ENTRY_READERS = [claude_entries]
-REVIEWERS = {"claude": review_with_claude}
+def codex_entries(entry):
+    # Codex tool output has no error flag, so none of it is kept.
+    payload = entry.get("payload") or {}
+    if entry.get("type") != "response_item":
+        return
+    if payload.get("type") == "message" and payload.get("role") in ("user", "assistant"):
+        for part in payload.get("content") or []:
+            if not part.get("text", "").startswith("<"):  # Skip injected context, such as <environment_context>.
+                yield payload["role"], "text", part["text"]
+    elif payload.get("type") in ("function_call", "custom_tool_call"):
+        yield "assistant", "tool", (payload.get("name", "tool"), str(payload.get("input") or payload.get("arguments")))
+
+
+def review_with_codex(condensed, titles):
+    # The read-only sandbox blocks writes and network access, but not reads elsewhere on disk.
+    schema, reply = condensed.with_suffix(".schema.json"), condensed.with_suffix(".reply.json")
+    schema.write_text(json.dumps(SCHEMA))
+    prompt = f"Use the {hook_prompt(condensed, titles)}"
+    if os.environ.get("SESSION_RETRO_PLUGIN_DIR"):  # A marketplace checkout, for testing unreleased skills.
+        prompt += f" The skill is {Path(os.environ['SESSION_RETRO_PLUGIN_DIR']) / 'skills/session-retrospective/SKILL.md'}."
+    command = ["codex", "exec", "--ephemeral", "--sandbox", "read-only", "--skip-git-repo-check", "--color", "never",
+               "-C", str(condensed.parent), "--output-schema", str(schema), "-o", str(reply)]
+    if os.environ.get("SESSION_RETRO_MODEL"):
+        command += ["-m", os.environ["SESSION_RETRO_MODEL"]]
+    try:
+        # codex exec reads piped stdin as extra input, so an inherited pipe would hang the review.
+        subprocess.run([*command, prompt], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=900,
+                       check=True)
+        return json.loads(reply.read_text())["lessons"]
+    finally:
+        schema.unlink(missing_ok=True)
+        reply.unlink(missing_ok=True)
+
+
+ENTRY_READERS = [claude_entries, codex_entries]
+REVIEWERS = {"claude": review_with_claude, "codex": review_with_codex}
 
 
 def open_titles():

@@ -48,12 +48,30 @@ then restart or open `/hooks` ([hooks reference](https://code.claude.com/docs/en
   "command": "python3 \"$HOME/.session-retrospective/session_retrospective.py\"" }] }] } }
 ```
 
+### Codex
+
+Merge this into `~/.codex/hooks.json`, then open `/hooks` in Codex to review and
+trust it ([hooks guide](https://learn.chatgpt.com/docs/hooks)). Codex gives
+`SessionEnd` hooks at most 3 seconds, so the script returns at once and reviews
+in a separate process.
+
+```json
+{ "hooks": { "SessionEnd": [{ "hooks": [{ "type": "command", "timeout": 3, "command":
+  "SESSION_RETRO_REVIEWER=codex python3 \"$HOME/.session-retrospective/session_retrospective.py\"" }] }] } }
+```
+
+The Codex reviewer runs `codex exec` in a read-only, ephemeral sandbox with no
+network access. Unlike the Claude Code reviewer, it can still read files outside
+the job folder, and it has no spending cap. The private-detail check still runs
+before anything is filed. Codex tool output carries no error flag, so the Codex
+transcript reader drops all tool output.
+
 ## Settings and troubleshooting
 
 | Variable | Effect |
 | --- | --- |
 | `SESSION_RETRO_DRY_RUN=1` | Print lessons to the log instead of filing them |
-| `SESSION_RETRO_REVIEWER` | Reviewer CLI, `claude` by default |
+| `SESSION_RETRO_REVIEWER` | Reviewer CLI, `claude` (default) or `codex` |
 | `SESSION_RETRO_BUDGET_USD` | Spending cap for each Claude Code review, `1` by default |
 | `SESSION_RETRO_MODEL` | Model for the review |
 | `SESSION_RETRO_REPO` | Repository to file lessons on |
