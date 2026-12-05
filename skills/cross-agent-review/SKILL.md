@@ -9,13 +9,13 @@ Two independent reviewers with different blind spots find more than one careful 
 
 ## Get authorization first
 
-- Sending code to another agent product shares it with another vendor and may cost money. Confirm the user wants that for this repository before invoking it, even when they asked for a review. A request for "a subagent review" alone covers only your own product.
-- Reviewers stay read-only. They must not edit the working tree, check out branches, push, comment on the pull request, or run migrations against shared databases. Say so in the brief, and back it with the strictest sandbox or permission mode that still lets them run checks.
+- Sending code to another agent product shares it with another vendor and may cost money. The brief also carries conversation content, such as product decisions. Confirm the user wants that shared for this repository before invoking it, even when they asked for a review. A request for "a subagent review" alone covers only your own product.
+- Reviewers must not edit the working tree, check out branches, push, comment on the pull request, or run migrations against shared databases. Export the change to a scratch directory for them to run. Say so in the brief, and back it with the strictest sandbox or permission mode that still lets them run checks there.
 
 ## Choose reviewers that can verify
 
 - A reviewer that can only read code produces a mix of real and mistaken findings. Give it shell access to run the code, specs, and throwaway databases. Ask it to mark each finding CONFIRMED (it ran something) or PLAUSIBLE (it only read the code).
-- Check the reviewer's actual tool access before relying on it. A subagent type without a shell, or a sandbox that blocks network or shared memory, limits what it can check. If a reviewer reports such limits, rerun the review with access that matches the checks it needs, rather than accepting a partial review as complete.
+- Check the reviewer's actual tool access before relying on it. A subagent type without a shell, or a sandbox that blocks network or shared memory, limits what it can check. If limits block checks, run those checks yourself while verifying. Widen a reviewer's access only with the user's approval, and rerun at most once.
 - Run the two reviewers in parallel and independently. Don't show either one the other's findings on the first pass, or their blind spots start to overlap.
 
 ## Write a self-contained brief
@@ -24,7 +24,7 @@ Reviewers start cold. Use the [brief template](references/review-brief.md), and 
 
 - The repository, the pull requests with their branches and bases, and the stack order.
 - The governing documents to read first, such as accepted decision records, specs, and `AGENTS.md`. Add product decisions already made in the conversation, so reviewers don't relitigate them.
-- How to run code without touching the checkout: for example, export the branch with `git archive` into a scratch directory, and create throwaway databases.
+- Where you exported the change, and which checks the reviewer may run there, such as specs against throwaway databases.
 - Specific risks to probe, based on what the change does. A generic "find bugs" request gets generic findings.
 - On a later pass, the findings already fixed or accepted, labeled "verify, don't re-report".
 - An output format: location, severity, failure scenario with inputs, suggested fix, and CONFIRMED or PLAUSIBLE. Ask for a word limit too.
@@ -38,14 +38,14 @@ To invoke the other product without its interactive interface, see [headless inv
   - **Real:** you reproduced it.
   - **Not real:** your check contradicts it. Keep the evidence.
   - **Decision:** it's real, but the fix is a product, architecture, or risk trade-off. Present options with a recommendation, and let the user choose.
-- Fix real findings test-first. The new example should fail for the reported reason before the fix.
+- When the user asks for fixes, fix real findings test-first. The new example should fail for the reported reason before the fix.
 - Record rejected findings and their evidence in the reply, so the user can overrule you. A reviewer's severity is input, not a verdict. Restate severity based on what you reproduced.
 - When findings overlap across reviewers, merge them, and credit the reviewer that demonstrated it.
 
 ## Close the loop
 
-- Update each pull request's description with what the review changed: the problem, the behavior before and after, and how it's tested.
-- Turn accepted decisions that need later work into tracked items, following the project's backlog conventions, and link them from the pull request.
+- If you changed a pull request and the user agrees, update its description with what the review changed: the problem, the behavior before and after, and how it's tested.
+- Propose tracked items for accepted decisions that need later work. File them following the project's backlog conventions, and link them from the pull request, once the user agrees.
 - Report to the user:
   - which reviewers ran, and any limits on what they could check;
   - what was real, what wasn't and why, and which decisions are theirs;
