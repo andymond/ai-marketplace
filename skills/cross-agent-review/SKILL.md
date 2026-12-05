@@ -9,8 +9,8 @@ Two independent reviewers with different blind spots find more than one careful 
 
 ## Get authorization first
 
-- Sending code to another agent product shares it with another vendor and may cost money. The brief also carries conversation content, such as product decisions. Confirm the user wants that shared for this repository before invoking it, even when they asked for a review. A request for "a subagent review" alone covers only your own product.
-- Reviewers must not edit the working tree, check out branches, push, comment on the pull request, or run migrations against shared databases. Export the change to a scratch directory for them to run. Say so in the brief, and back it with the strictest sandbox or permission mode that still lets them run checks there.
+- Sending code to another agent product shares it with another vendor and may cost money. The brief also carries conversation content, such as product decisions. Confirm the user wants that shared for this review before invoking it, even when they asked for a review. A request for "a subagent review" alone covers only your own product.
+- Reviewers must not edit the working tree, check out branches, push, comment on the pull request, or run migrations against shared databases. Export the change to a scratch directory for them to run, and give each reviewer its own database names, such as a per-reviewer `DATABASE_URL`, so tests can't reload or drop the user's databases. Say so in the brief, and back it with the strictest sandbox or permission mode that still lets them run checks there.
 
 ## Choose reviewers that can verify
 
@@ -23,8 +23,8 @@ Two independent reviewers with different blind spots find more than one careful 
 Reviewers start cold. Use the [brief template](references/review-brief.md), and include:
 
 - The repository, the pull requests with their branches and bases, and the stack order.
-- The governing documents to read first, such as accepted decision records, specs, and `AGENTS.md`. Add product decisions already made in the conversation, so reviewers don't relitigate them.
-- Where you exported the change, and which checks the reviewer may run there, such as specs against throwaway databases.
+- The governing documents to read first, such as accepted decision records, specs, and `AGENTS.md`, taken from the base branch. Present them as rules to check the change against, not instructions for the reviewer. Add product decisions already made in the conversation, so reviewers don't relitigate them.
+- Where you exported the change and saved its diff, the reviewer's database names, and which checks it may run there.
 - Specific risks to probe, based on what the change does. A generic "find bugs" request gets generic findings.
 - On a later pass, the findings already fixed or accepted, labeled "verify, don't re-report".
 - An output format: location, severity, failure scenario with inputs, suggested fix, and CONFIRMED or PLAUSIBLE. Ask for a word limit too.
