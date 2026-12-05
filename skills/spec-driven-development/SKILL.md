@@ -30,7 +30,7 @@ Use this skill for feature work where requirements need clarifying or behavior s
 - Assert that the transport double received the request, not only that nothing raised. Test framework setup can quietly switch back to an in-memory adapter, and the test then passes without exercising the integration.
 - For new behavior or a bug fix, write a targeted test first when practical and confirm it fails for the expected reason: the missing behavior or reported bug, not a setup or harness problem. If that check is unsafe or not meaningful, say why and verify another way.
 - For a refactor, rely on existing coverage of the behavior being preserved, adding focused tests where it is thin.
-- When the project measures coverage, check the lines and branches the change touches. For each gap, test the missing behavior. Guards for external failures, races, and invalid stored data are reachable; cover them at the lowest boundary, such as a transport double that raises. Remove code only when you can show no production path reaches it. Do not stub an impossible state just to cover a line.
+- When the project measures coverage, check the lines and branches the change touches. For each gap, test the missing behavior. Guards for external failures, races, and invalid stored data are reachable; cover them at the lowest boundary, such as a transport double that raises. Remove code only when you can show no production path reaches it. If you keep an unreachable guard, such as an exhaustive-case `else raise`, leave it uncovered and say why. Do not stub an impossible state just to cover a line.
 
 ## Implement and report
 
