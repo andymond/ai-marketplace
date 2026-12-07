@@ -1,6 +1,6 @@
 {
   "name": "ai-marketplace",
-  "version": "0.5.0",
+  "version": "0.6.0",
 
   "description": "Practical agent skills for software work: spec-driven development, clean code and architecture, Rails practices, code review, debugging, PR hygiene, worktrees and more.",
   "author": {
